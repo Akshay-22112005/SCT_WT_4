@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SkillCraft To‑Do — Full Featured Single File App</title>
+  <meta name="description" content="To‑Do web app: multiple lists, add/edit/delete tasks, due date/time, priority, drag & drop, filters, search, localStorage, export/import." />
+<link rel="stylesheet" href="style4.css" />
+
+
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">SC</div>
+        <div>
+          <h1>SkillCraft To‑Do</h1>
+          <div class="lead">Multiple lists • reminders • edits • drag & drop • persistent</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button class="btn" id="importBtn">Import JSON</button>
+        <button class="btn" id="exportBtn">Export JSON</button>
+        <button class="btn primary" id="newListBtn">New List</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Lists column -->
+      <aside class="lists" id="listsCol">
+        <h3>Lists</h3>
+        <div id="lists"></div>
+        <hr style="opacity:0.06;margin:10px 0">
+        <div class="small">Tip: Click a list to open. Right-click a list for options.</div>
+      </aside>
+
+      <!-- Tasks center -->
+      <main class="tasks-panel">
+        <div class="tasks-header">
+          <div>
+            <h3 id="currentListTitle">Select or create a list</h3>
+            <div id="listMeta" class="small">No list selected</div>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="sortSelect" title="Sort tasks">
+              <option value="manual">Manual (order)</option>
+              <option value="due-asc">Due — earliest</option>
+              <option value="due-desc">Due — latest</option>
+              <option value="priority">Priority</option>
+              <option value="created-desc">Newest</option>
+            </select>
+            <button class="btn" id="clearCompleted">Clear Completed</button>
+          </div>
+        </div>
+
+        <div class="new-task" id="newTaskArea">
+          <input type="text" id="taskText" placeholder="Add a new task e.g. 'Buy groceries'" aria-label="Task title">
+          <input type="datetime-local" id="taskDue" aria-label="Due date and time">
+          <select id="taskPriority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button class="btn primary" id="addTaskBtn">Add Task</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <input class="search" id="searchInput" placeholder="Search tasks (title, notes)" aria-label="Search tasks">
+        </div>
+
+        <div class="task-list" id="taskListArea">
+          <div class="empty">No tasks — create a list and add tasks.</div>
+        </div>
+      </main>
+
+      <!-- Right: Filters, stats, import/export -->
+      <aside class="right-panel">
+        <div class="panel">
+          <div class="panel-title"><h3>Filters</h3><div class="small">Quick filter</div></div>
+          <div class="filters" style="margin-top:10px">
+            <button class="btn" data-filter="all">All</button>
+            <button class="btn" data-filter="active">Active</button>
+            <button class="btn" data-filter="completed">Completed</button>
+            <button class="btn" data-filter="today">Due Today</button>
+            <button class="btn" data-filter="overdue">Overdue</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="panel-title"><h3>Stats</h3><div class="small">List metrics</div></div>
+          <div style="margin-top:8px" id="statsArea">
+            <div class="small">No list selected</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="panel-title"><h3>Import / Export</h3><div class="small">Backup or restore JSON</div></div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <input type="file" id="fileInput" accept="application/json" style="display:none">
+            <button class="btn" id="downloadSample">Download Sample</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="small">Tip: Tasks persist in your browser storage. Use Export to backup.</div>
+      <div class="small">© SkillCraft Technology</div>
+    </footer>
+  </div>
+
+  <!-- Modal for editing list or task -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document" id="modal">
+      <h3 id="modalTitle">Edit</h3>
+      <div id="modalBody"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn" id="modalCancel">Cancel</button>
+        <button class="btn primary" id="modalSave">Save</button>
+      </div>
+    </div>
+  </div>
+  <script src="script4.js"></script>
+
+
+</body>
+</html>
